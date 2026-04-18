@@ -7,25 +7,18 @@ import {
   PaginationNext,
   PaginationPrevious
 } from "@/components/ui/pagination";
-import type { pagination } from "@/modules/product/apis/types";
+import type { PaginationType } from "@/types/common";
 
-type PaginationProps = {
-  // totalPages: number;
-  // currentPage: number;
-  // setCurrentPage: (page: number) => void;
-
-  pagination: pagination,
-  onPageChange: (page: number) => void;
-  updatePagination: (page: number) => void;
+interface PaginationProps {
+  pagination: PaginationType,
+  onPageChange: (page: number) => void,
 };
 
-const PagginationComponent = ({ pagination, onPageChange, updatePagination }: PaginationProps) => {
-
+const PagginationComponent: React.FC<PaginationProps> = ({ pagination, onPageChange }) => {
   const { page, totalPages, isPrevPage, isNextPage, totalItems } = pagination
 
   const handlePageChange = (newPage: number) => {
     onPageChange(newPage)
-    updatePagination(newPage)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

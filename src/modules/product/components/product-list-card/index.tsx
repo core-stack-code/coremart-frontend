@@ -4,12 +4,12 @@ import AddCartButton from '../add-cart-btn'
 import Icon from '@/components/ui/icons'
 import { Typography } from '@/components/ui/typography'
 import { useProductState } from '@/store/state'
-import type { productItem } from '../../apis/types'
+import type { ProductListItem } from '../../apis/types'
 import { cn } from '@/lib/utils'
 import { useNavigate } from 'react-router-dom'
 
 interface ProductListCardProps {
-    product: productItem,
+    product: ProductListItem,
 }
 
 const ProductListCard: React.FC<ProductListCardProps> = ({ product }) => {
@@ -32,7 +32,7 @@ const ProductListCard: React.FC<ProductListCardProps> = ({ product }) => {
                 name: product.name,
                 slug: product.slug,
                 price: product.price,
-                image: product.thumbnail.url,
+                image: product.thumbnail ? product.thumbnail.url : '',
                 description: product.description,
             },
             quantity: 1,
@@ -51,8 +51,8 @@ const ProductListCard: React.FC<ProductListCardProps> = ({ product }) => {
             )}>
             <div className='w-1/3 h-full'>
                 <img
-                    src={product.thumbnail.url}
-                    alt={product.thumbnail.altText}
+                    src={product.thumbnail?.url}
+                    alt={product.thumbnail?.altText || product.name}
                     className='w-full h-full object-fit rounded-3xl overflow-hidden'
                 />
             </div>

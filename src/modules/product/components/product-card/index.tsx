@@ -7,12 +7,12 @@ import { useNavigate } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import { Typography } from '@/components/ui/typography'
 import { useProductState } from '@/store/state'
-import type { productItem } from '../../apis/types'
+import type { ProductListItem } from '../../apis/types'
 
 type ProductCardType = "new" | "discount" | "ratting" | "normal"
 
 interface ProductCardProps {
-    product: productItem
+    product: ProductListItem
     cardType?: ProductCardType
     isRedirect?: boolean
 }
@@ -35,7 +35,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, cardType = "normal",
                 name: product.name,
                 slug: product.slug,
                 price: product.price,
-                image: product.thumbnail.url,
+                image: product.thumbnail ? product.thumbnail.url : '',
                 description: product.description,
             },
             quantity: 1,
@@ -70,8 +70,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, cardType = "normal",
             <div className='flex flex-col w-full h-full rounded-3xl'>
                 <div className='relative w-full h-70 rounded-3xl'>
                     <img
-                        src={product.thumbnail.url}
-                        alt={product.thumbnail.altText}
+                        src={product.thumbnail?.url}
+                        alt={product.thumbnail?.altText || product.name}
                         className='w-full h-full object-cover overflow-hidden'
                     />
 

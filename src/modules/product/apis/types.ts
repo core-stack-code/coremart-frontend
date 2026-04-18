@@ -1,3 +1,54 @@
+import type { PaginationType } from "@/types/common"
+
+// type ProductListSortBy = "alphabetical" | "newest" | "price_asc" | "price_desc";
+
+export type ProductListParams = {
+    page?: number;
+    limit?: number;
+
+    size?: string[];
+    color?: string[];
+    material?: string[];
+    brand?: string[];
+
+    minPrice?: number;
+    maxPrice?: number;
+
+    sortBy?: string;
+    search?: string;
+}
+
+
+export type ProductListItem = {
+    id: string;
+    name: string;
+    slug: string;
+    brand: {
+        name: string;
+        slug: string;
+    } | null;
+    description: string;
+    thumbnail: {
+        url: string;
+        altText: string | null;
+    } | null;
+    price: number;
+    isFavorite?: boolean;
+    rating: number;
+    totalReviews: number;
+}
+
+export type productListResponse = {
+    products: ProductListItem[]
+    pagination: PaginationType
+}
+
+export type NewArrivalsProductsResponse = ProductListItem[]
+
+export type TopRatedProductsResponse = ProductListItem[]
+
+
+// ----------------------------------------------------------------------------
 interface Product {
     _id: string,
     name: string,
@@ -55,7 +106,3 @@ export interface pagination {
     totalPages: number
 }
 
-export type productListResponse = {
-    products: productItem[]
-    pagination: pagination
-}

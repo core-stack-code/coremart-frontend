@@ -1,9 +1,19 @@
 import api from "@/lib/axios"
-import type { productListResponse } from "./types"
+import type { NewArrivalsProductsResponse, ProductListParams, productListResponse, TopRatedProductsResponse } from "./types"
 import type { ApiResponse } from "@/lib/axios/types"
 
-export const getProductList = async (param: number): Promise<ApiResponse<productListResponse>> => {
-    const res = await api.get(`/catalog/products?page=${param}`)
+export const getProductList = async (params?: ProductListParams): Promise<ApiResponse<productListResponse>> => {
+    const res = await api.get('/catalog/products', { params })
+    return res.data
+}
+
+export const getNewArrivals = async (): Promise<ApiResponse<NewArrivalsProductsResponse>> => {
+    const res = await api.get('/catalog/product/new-arrivals')
+    return res.data
+}
+
+export const getTopRated = async (): Promise<ApiResponse<TopRatedProductsResponse>> => {
+    const res = await api.get('/catalog/product/top-rated')
     return res.data
 }
 

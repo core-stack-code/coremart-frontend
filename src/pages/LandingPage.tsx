@@ -1,11 +1,11 @@
 import React from 'react'
 import HeroSection from '@/components/sections/hero-section'
-import DiscountTrendingProducts from '@/components/sections/discount-trending-products'
 import DiscountBanners from '@/components/sections/discount-banners'
 import SellingProducts from '@/components/sections/selling-products'
 import MonsoonBanner from '@/components/sections/monsoon-banner'
 import ClientReviews from '@/components/sections/client-reviews'
 import CollectionBanner from '@/components/sections/collection-banner'
+import NewArrivalsProducts from '@/modules/product/components/new-arrivals-products'
 
 const LandingPage: React.FC = () => {
     return (
@@ -13,7 +13,7 @@ const LandingPage: React.FC = () => {
             <HeroSection />
 
             <div className='flex flex-col gap-8'>
-                <DiscountTrendingProducts />
+                <NewArrivalsProducts />
 
                 <DiscountBanners />
 

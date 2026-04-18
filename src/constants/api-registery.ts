@@ -6,7 +6,12 @@ export const QUERY_REGISTRY = {
 
     // Products
     productList: 'productList',
+    newArrivals: 'newArrivals',
+    topRated: 'topRated',
 
+    attibutes: 'attributes',
+    brands: 'brands',
+    
     // Whislist
     favouriteList: 'favouriteList'
 }

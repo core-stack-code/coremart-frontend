@@ -1,19 +1,11 @@
 import React from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
+import { useGetRootCategories } from '../../apis/queries';
 import { cn } from '@/lib/utils'
+
 import Icon from '@/components/ui/icons'
 import { Typography } from '@/components/ui/typography';
-import { useGetRootCategories } from '../../apis/queries';
 
-
-// const CATEGORY: { id: Category; name: string; image: string }[] = [
-//     { id: 'men', name: 'Men', image: 'https://res.cloudinary.com/dyr5ntgzr/image/upload/v1774949833/coremart/categories/images/dvooeqq6eglw0xs8zkoe.jpg' },
-//     { id: 'women', name: 'Women', image: 'category1.svg' },
-//     { id: 'casual-wear', name: 'Casual', image: 'category1.svg' },
-//     { id: 'formal-wear', name: 'Formal', image: 'category1.svg' },
-//     { id: 'sports-wear', name: 'Sportswear', image: 'category1.svg' },
-//     { id: 'winter-wear', name: 'Winter Wear', image: 'category1.svg' },
-// ]
 
 
 

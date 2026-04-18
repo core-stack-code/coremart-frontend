@@ -16,7 +16,7 @@ const TotalAmonut = () => {
                         <span className="text-[var(--color-muted)]">Discount</span>
                         <span className="font-bold">-₹ 200</span>
                     </div>
-                    <div className="flex justify-between text-[var(--colorvar(--color-muted))]">
+                    <div className="flex justify-between">
                         <span className="text-[var(--color-muted)]">Shipping</span>
                         <span className="font-bold">₹ 50</span>
                     </div>
